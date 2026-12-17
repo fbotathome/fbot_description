@@ -74,5 +74,5 @@ sizes) and keeps the hand-edited `driver` section of `v2.yaml`. Never commit the
 - **Femto driver frame:** `femtobolt_link` is at the centre of the Femto housing (identity);
   measure / calibrate the offset to the Orbbec device frame.
 - **Wrist RealSense:** not modelled; needs a transform from the xArm end effector.
-- **Wheels:** radius 0.0984 m, separation 0.344 m are CAD values; calibrate odometry
-  (`calibration.md`).
+- **Wheels:** radius measured on the robot (0.072 m, `measured.wheel` in `v2.yaml`; the CAD
+  said 0.0984 m). Separation 0.344 m is still the CAD value; calibrate it (`calibration.md`).

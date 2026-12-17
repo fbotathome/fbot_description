@@ -1,4 +1,4 @@
-# Shark base geometry, version v1 (the base currently on BORIS).
+# BORIS v1 geometry (the original Shark base; BORIS v2 is config/robot/v2.yaml).
 #
 # THIS FILE IS THE SINGLE SOURCE OF TRUTH for base and wheel geometry.
 # It is read by:
@@ -11,7 +11,7 @@
 #
 # wheel.radius and wheel.separation are the values odometry actually uses
 # (previously set in boris_controllers.yaml). Re-measure and calibrate them
-# when the hardware changes (see README: "Calibrating odometry").
+# when the hardware changes (see docs/calibration.md).
 
 base:
   length: 0.5

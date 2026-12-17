@@ -111,9 +111,10 @@ TF tree:
 ```
 map --(AMCL / slam_toolbox)--> odom --(EKF)--> base_footprint -> base_link
   base_link -> left_wheel, right_wheel, hokuyo_ground_link, hokuyo_back_link, sick_mount_link, imu_link
-  base_link -> dorso_link -> head_pan_link -> head_tilt_link -> camera_link        (moves with the neck)
-                          \-> head_pan_link_static -> ... -> camera_link_static         (fixed reference)
-                          \-> arm_mount_link -> world -> link_base -> ... (xArm)      (manipulator.launch.py)
+  base_link -> dorso_link -> head_pan_link -> head_tilt_link -> camera_link -> femtobolt_link  (moves with the neck)
+                          \-> head_pan_link_static -> ... -> camera_link_static                    (fixed reference)
+  v2: base_link  -> arm_mount_link -> world -> link_base -> ... (xArm)   (static TF from manipulator.launch.py)
+  v1: dorso_link -> arm_mount_link -> ...
 ```
 
 Owners: BORIS joints (wheels + neck) are published on `/joint_states` by `boris_joint_state_publisher` (merging `/base/joint_states` from ros2_control and `/boris_head/joint_states`); the arm stack publishes its own joints there. The base ros2_control runs in the `base` namespace (`/base/controller_manager`) so it can coexist with the arm's `/controller_manager`. `odom -> base_footprint` comes only from the EKF. BORIS uses `/robot_description`, the xArm `/xarm/robot_description`.

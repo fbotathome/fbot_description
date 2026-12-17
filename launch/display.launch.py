@@ -1,7 +1,7 @@
 """View the BORIS model without any hardware (RViz + joint sliders).
 
   ros2 launch fbot_description display.launch.py
-  ros2 launch fbot_description display.launch.py robot_version:=v1 use_neck:=false
+  ros2 launch fbot_description display.launch.py robot_version:=v1 use_neck:=false use_sick:=false
 
 The robot itself is started from fbot_bringup/launch/boris.launch.py.
 """
@@ -18,6 +18,7 @@ def generate_launch_description():
     args = [
         DeclareLaunchArgument('robot_version', default_value='v2', description='BORIS version (fbot_description/config/robot/<v>.yaml)'),
         DeclareLaunchArgument('use_neck', default_value='true', description='Include neck + camera mount'),
+        DeclareLaunchArgument('use_sick', default_value='true', description='Include the Sick LMS mount'),
         DeclareLaunchArgument('use_arm_mount', default_value='true', description='Include the arm mounting plate'),
         DeclareLaunchArgument('arm_z_position', default_value='0.315', description='Arm plate height on the torso [m]'),
         DeclareLaunchArgument('use_rviz', default_value='true', description='Start RViz2'),
@@ -30,6 +31,7 @@ def generate_launch_description():
                 PathJoinSubstitution([FindPackageShare('fbot_description'), 'urdf', 'boris.urdf.xacro']),
                 ' robot_version:=', LaunchConfiguration('robot_version'),
                 ' use_neck:=', LaunchConfiguration('use_neck'),
+                ' use_sick:=', LaunchConfiguration('use_sick'),
                 ' use_arm_mount:=', LaunchConfiguration('use_arm_mount'),
                 ' arm_z_position:=', LaunchConfiguration('arm_z_position'),
             ]),
